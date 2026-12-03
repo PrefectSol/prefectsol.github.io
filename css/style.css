@@ -341,11 +341,10 @@ a,
     top: 0;
     left: 0;
     z-index: 999;
-    width: 30px;
-    height: 30px;
-    margin: -15px 0 0 -15px;
-    border-radius: 50%;
-    background-color: var(--accent);
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+    background: radial-gradient(circle, var(--accent) 14.6px, transparent 15.4px);
     opacity: 0.4;
     pointer-events: none;
     will-change: transform;
@@ -470,6 +469,8 @@ a,
 
     .title {
         margin-bottom: 28px;
+        padding-left: 0.5em;
+        text-align: center;
     }
 
     .entry {

@@ -79,10 +79,10 @@ const DECOR = {
         { pattern: "lwss", phase: 2, right: 22, top: 70 },
         { pattern: "toad", phase: 1, right: 46, top: 94 },
         { pattern: "beacon", phase: 1, right: 14, top: 104 },
-        { pattern: "boat", left: 120, bottom: 16 },
+        { pattern: "boat", left: 130, bottom: 16 },
         { pattern: "tub", right: 60, top: 80 },
         { pattern: "hwss", phase: 1, right: 30, top: 112 },
-        { pattern: "pentadecathlon", phase: 4, left: 70, bottom: 13 },
+        { pattern: "pentadecathlon", phase: 4, left: 96, bottom: 13 },
         { pattern: "acorn", phase: 2, left: 160, bottom: 10 },
         { pattern: "ship", right: 8, top: 140 },
         { pattern: "glider", phase: 3, flip: "x", right: -1, top: 84, edge: true },
@@ -462,7 +462,10 @@ class CursorFollower
             this.scale = this.target_scale;
         }
 
-        this.element.style.transform = `translate3d(${this.x}px, ${this.y}px, 0) scale(${this.scale})`;
+        const ratio = window.devicePixelRatio || 1;
+        const x = Math.round(this.x * ratio) / ratio;
+        const y = Math.round(this.y * ratio) / ratio;
+        this.element.style.transform = `translate(${x}px, ${y}px) scale(${this.scale})`;
 
         if (settled)
         {
